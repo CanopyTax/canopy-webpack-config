@@ -36,6 +36,13 @@ const externalPatterns = [
   /^react-dom\/server$/,
   /^react\/lib.*/,
   /^react$/,
+  // The automatic JSX runtime reads React's internals when it loads, so it has to come from the
+  // same React as the page. Bundling it pins every service to the React it was built against,
+  // which breaks the moment the import map serves another major version.
+  // react/jsx-dev-runtime (used by dev-server builds) stays bundled for now: the import map's
+  // production React 18 build of it exports no jsxDEV, so a dev build loaded against the
+  // production map would break.
+  /^react\/jsx-runtime$/,
   /^rxjs\/?.*$/,
   // Built out of the common-dependencies repo rather than npm. They keep their bare
   // specifiers under ESM, same as under SystemJS, so consuming source needs no edit —
